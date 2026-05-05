@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- TO-DO PAGE -->
+  <div id="todoPage" class="page active">
+    <div class="page-header">
+      <h1><span class="deco">🌿</span>My Tasks</h1>
+      <p>A little list, a lot of peace of mind.</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add Task</button>
+      <button class="btn" onclick="showPage('historyPage')">History →</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <div id="emptyMsg" class="empty-msg visible">No tasks yet. You're all caught up! 🌸</div>
+  </div>
+
+  <!-- HISTORY PAGE -->
+  <div id="historyPage" class="page">
+    <div class="page-header">
+      <h1><span class="deco">🍂</span>History</h1>
+      <p>A record of everything done.</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="showPage('todoPage')">← Back</button>
+    </div>
+    <div id="historyList"></div>
+    <div id="historyEmptyMsg" class="empty-msg visible">Nothing here yet.</div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-box">
+      <div id="modalTitle" class="modal-title">Add a new task</div>
+      <div class="field-group">
+        <label for="taskInput">Task name</label>
+        <input type="text" id="taskInput" placeholder="What needs doing?" />
+      </div>
+      <div class="field-group">
+        <label for="dueDateInput">Due date</label>
+        <input type="date" id="dueDateInput" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
